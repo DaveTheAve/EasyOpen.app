@@ -1,7 +1,14 @@
 footer {
-  color: #fff;
   font-family: sans-serif;
 }
-.btn:hover {
-  opacity: 1;
+a {
+  -moz-transition: all .5s ease-in-out;
+  -o-transition: all .5s ease-in-out;
+  -webkit-transition: all .5s ease-in-out;
+  transition: all .5s ease-in-out;
+}
+.disabled {
+  pointer-events: all;
+  cursor: not-allowed;
+  border: none;
 }

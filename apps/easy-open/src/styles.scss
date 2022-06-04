@@ -1,3 +1,12 @@
+/* Importing Bootstrap SCSS file. */
+@import "~bootstrap/scss/bootstrap";
+
+/* Importing Datepicker SCSS file. */
+@import "node_modules/ngx-bootstrap/datepicker/bs-datepicker";
+
+/* ----------------------------- */
+/* ----------------------------- */
+
 /* You can add global styles to this file, and also import other style files */
 body {
   text-shadow: 0 .05rem .1rem rgba(0, 0, 0, .5);
@@ -21,7 +30,15 @@ body {
   }
 }
 
-.popover {background-color: tomato;}
-.popover-header {background-color: tomato;}
-.popover-content {background-color: tomato;}
-.popover.bottom .arrow::after {border-bottom-color: tomato; }
+.popover {background-color: $secondary;}
+.popover-header {background-color: $primary; white-space: nowrap; text-align: center;}
+.popover-content {background-color: $secondary;color: #FFF;}
+.popover.bottom .arrow::after {border-bottom-color: $primary; }
+.popover.top .arrow::after { border-top-color: $secondary; }
+.bs-popover-bottom .popover-header::before, .bs-popover-auto[data-popper-placement^=bottom] .popover-header::before {
+  border-bottom: 1px solid $primary;
+}
+
+.opacity-hover-100:hover {
+  opacity: 1 !important;
+}
