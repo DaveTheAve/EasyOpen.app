@@ -7,14 +7,22 @@ import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 import { EnterLinksComponent } from './enter-links/enter-links.component';
 import { ViewLinksComponent } from './view-links/view-links.component';
+import { HeaderComponent } from './header/header.component';
+import { FooterComponent } from './footer/footer.component';
 
 @NgModule({
-  declarations: [AppComponent, EnterLinksComponent, ViewLinksComponent],
+  declarations: [
+    AppComponent,
+    EnterLinksComponent,
+    ViewLinksComponent,
+    HeaderComponent,
+    FooterComponent,
+  ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
     FormsModule,
-    AppRoutingModule,
+    // AppRoutingModule,
   ],
   providers: [],
   bootstrap: [AppComponent],

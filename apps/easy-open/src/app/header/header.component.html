@@ -1,0 +1,19 @@
+<header class="mb-auto">
+  <div>
+    <h3 class="float-md-start mb-0"><a class="text-decoration-none text-white" href="/">EasyOpen.app</a></h3>
+    <nav class="nav nav-masthead justify-content-center float-md-end">
+      <a class="nav-link fw-bold py-1 px-0 active" aria-current="page" href="/">Home</a>
+      <a class="nav-link fw-bold py-1 px-0 disabled test-link" href="#" data-bs-toggle="popover" data-bs-trigger="hover focus" title="Popover title" data-bs-content="And here's some amazing content. It's very engaging. Right?">Register</a>
+      <a class="nav-link fw-bold py-1 px-0 disabled test-link" href="#" data-bs-toggle="popover" data-bs-trigger="hover focus" title="Popover title" data-bs-content="And here's some amazing content. It's very engaging. Right?">Login</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  setTimeout(function() {
+    var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+    var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+      return new bootstrap.Popover(popoverTriggerEl);
+    })
+  }, 1000);
+</script>
