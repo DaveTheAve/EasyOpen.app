@@ -1,0 +1,97 @@
+{
+  "projectType": "application",
+  "root": "apps/easy-open",
+  "sourceRoot": "apps/easy-open/src",
+  "prefix": "easy-open",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:browser",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/easy-open",
+        "index": "apps/easy-open/src/index.html",
+        "main": "apps/easy-open/src/main.ts",
+        "polyfills": "apps/easy-open/src/polyfills.ts",
+        "tsConfig": "apps/easy-open/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          "apps/easy-open/src/favicon.ico",
+          "apps/easy-open/src/assets"
+        ],
+        "styles": ["apps/easy-open/src/styles.scss"],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "4kb"
+            }
+          ],
+          "fileReplacements": [
+            {
+              "replace": "apps/easy-open/src/environments/environment.ts",
+              "with": "apps/easy-open/src/environments/environment.prod.ts"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": {
+          "browserTarget": "easy-open:build:production"
+        },
+        "development": {
+          "browserTarget": "easy-open:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "proxyConfig": "apps/easy-open/proxy.conf.json"
+      }
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "browserTarget": "easy-open:build"
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "apps/easy-open/src/**/*.ts",
+          "apps/easy-open/src/**/*.html"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/apps/easy-open"],
+      "options": {
+        "jestConfig": "apps/easy-open/jest.config.js",
+        "passWithNoTests": true
+      }
+    }
+  },
+  "tags": []
+}

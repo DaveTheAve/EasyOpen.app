@@ -1,0 +1,28 @@
+{
+  "root": "apps/easy-open-e2e",
+  "sourceRoot": "apps/easy-open-e2e/src",
+  "projectType": "application",
+  "targets": {
+    "e2e": {
+      "executor": "@nrwl/cypress:cypress",
+      "options": {
+        "cypressConfig": "apps/easy-open-e2e/cypress.json",
+        "devServerTarget": "easy-open:serve:development"
+      },
+      "configurations": {
+        "production": {
+          "devServerTarget": "easy-open:serve:production"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/easy-open-e2e/**/*.{js,ts}"]
+      }
+    }
+  },
+  "tags": [],
+  "implicitDependencies": ["easy-open"]
+}
