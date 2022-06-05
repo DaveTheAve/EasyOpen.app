@@ -1,5 +1,7 @@
 <footer class="mt-auto text-white pt-5 pb-2">
-  <span [popoverTitle]="popoverTitle" [popover]="popoverMessage" triggers="mouseenter:mouseleave"><a target="_blank" onClick="return false;" href="https://DavidMatteo.me" class="btn btn-secondary btn-sm opacity-50 opacity-hover-100 disabled">Created by David Matteo</a></span> |
-  <span [popoverTitle]="popoverTitle" [popover]="popoverMessage" triggers="mouseenter:mouseleave"><a target="_blank" onClick="return false;" href="https://NeoeliteConsulting.com" class="btn btn-info btn-sm opacity-50 opacity-hover-100 text-white disabled">&copy; 2022 - Neoelite Consulting</a></span> |
-  <span [popoverTitle]="popoverTitle" [popover]="popoverMessage" triggers="mouseenter:mouseleave"><a target="_blank" onClick="return false;" href="http://www.carlrossi.com" class="btn btn-secondary btn-sm opacity-50 opacity-hover-100 disabled">Idea by Carl V. Rossi</a></span>
+  <div class="btn-group btn-group-sm mt-5">
+    <a target="_blank" onClick="return false;" href="https://DavidMatteo.me" [popoverTitle]="popoverTitle" [popover]="popoverMessage" triggers="mouseenter:mouseleave" type="button" class="btn btn-secondary opacity-50 opacity-hover-100 disabled">Created by David Matteo</a>
+    <a target="_blank" onClick="return false;" href="https://NeoeliteConsulting.com" [popoverTitle]="popoverTitle" [popover]="popoverMessage" triggers="mouseenter:mouseleave" type="button" class="btn btn-info text-white opacity-50 opacity-hover-100 disabled">&copy; 2022 - Neoelite Consulting</a>
+    <a target="_blank" onClick="return false;" href="http://www.carlrossi.com" [popoverTitle]="popoverTitle" [popover]="popoverMessage" triggers="mouseenter:mouseleave" type="button" class="btn btn-secondary opacity-50 opacity-hover-100 disabled">Idea by Carl V. Rossi</a>
+  </div>
 </footer>

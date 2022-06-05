@@ -1,5 +1,8 @@
-import { Component } from '@angular/core';
-import { animate, style, transition, trigger } from "@angular/animations";
+import {Component, TemplateRef} from '@angular/core';
+import { animate, state, style, transition, trigger } from "@angular/animations";
+import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
+
+import { routerTransition } from './app-routing.animation';
 
 @Component({
   selector: 'app-root',
@@ -15,16 +18,19 @@ import { animate, style, transition, trigger } from "@angular/animations";
         animate(500, style({opacity: 0}))
       ])
     ]),
+    routerTransition
   ],
 })
 export class AppComponent {
+  modalRef?: BsModalRef;
+
   showGeneratedLinks:boolean = false;
   ensureProtocolExists:boolean = true;
 
   providedLinks:string = '';
   linksToGenerate:string[] = [];
 
-  constructor() {}
+  constructor(private modalService: BsModalService) {}
 
   generateLinks() {
     this.showGeneratedLinks = false;
@@ -48,20 +54,45 @@ export class AppComponent {
     ;
     this.providedLinks = this.linksToGenerate.join('\n');
 
+    if(this.providedLinks.length === 0) {
+      return;
+    }
+
     this.showGeneratedLinks = true;
+
+    this.scrollToId('generated-links-section');
   }
 
-  openLinks() {
+  openLinksConfirmed() {
+    if (this.modalRef) {
+      this.modalRef.hide();
+    }
+
     for(let link of this.linksToGenerate) {
       window.open(link, '_blank');
     }
   }
 
+  openLinks(template: TemplateRef<any>) {
+    if(this.linksToGenerate.length > 5) {
+      this.modalRef = this.modalService.show(template, { class: 'modal-sm' });
+      return;
+    }
+    return this.openLinksConfirmed()
+  }
+
   scrollToId(id: string) {
+    if(!this.showGeneratedLinks) {
+      id = 'app'; // Scroll to top if no links are generated
+      // return;
+    }
+
     const element = document.getElementById(id);
 
     if(element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => {
+        element.scrollIntoView({block: "start", behavior: "smooth"});
+      }, 100);
     }
   }
 
