@@ -1,10 +1,12 @@
 import { Entity, Column, PrimaryGeneratedColumn, OneToMany, BeforeInsert } from 'typeorm';
+import { Exclude } from 'class-transformer';
 import { randomUUID } from "crypto";
 
 import { LinkList } from '../../link-lists/entities/link-list.entity';
 
 @Entity({ name: 'users' })
 export class User {
+  @Exclude()
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -14,15 +16,18 @@ export class User {
   @Column({ unique: true, readonly: true })
   username: string;
 
+  @Exclude()
   @Column()
   password: string;
 
   @Column({ unique: true })
   email: string;
 
+  @Exclude()
   @Column( { nullable: true } )
   resetToken: string;
 
+  @Exclude()
   @Column({ default: true })
   isActive: boolean;
 

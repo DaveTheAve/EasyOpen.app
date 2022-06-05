@@ -1,10 +1,12 @@
 import { Entity, Column, PrimaryGeneratedColumn, ManyToOne, BeforeInsert } from 'typeorm';
+import { Exclude } from 'class-transformer';
 import { randomUUID } from "crypto";
 
 import { LinkList } from "./link-list.entity";
 
 @Entity({ name: 'link_list_links' })
 export class LinkListLink {
+  @Exclude()
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -30,5 +32,7 @@ export class LinkListLink {
   @BeforeInsert()
   setExtId() {
     this.extId = randomUUID().substring(0, 8);
+
+    console.debug("LinkListLink.setExtId()", this.extId);
   }
 }

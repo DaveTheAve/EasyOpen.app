@@ -1,10 +1,13 @@
-import { Controller, Get } from '@nestjs/common';
+import {ClassSerializerInterceptor, Controller, Get, UseInterceptors} from '@nestjs/common';
 
 import { Message } from '@easy-open/api-interfaces';
 
 import { AppService } from './app.service';
+import {ApiTags} from "@nestjs/swagger";
 
 @Controller()
+@ApiTags('root')
+@UseInterceptors(ClassSerializerInterceptor)
 export class AppController {
   constructor(private readonly appService: AppService) {}
 

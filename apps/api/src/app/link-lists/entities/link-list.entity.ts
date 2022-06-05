@@ -7,18 +7,20 @@ import {
   BeforeInsert,
   BeforeUpdate
 } from 'typeorm';
+import { Exclude } from 'class-transformer';
 import { randomUUID } from "crypto";
 
 import { User } from '../../users/entities/user.entity';
 import { LinkListLink } from "./link-list-link.entity";
-import {LinkListFollow} from "./link-list-follow.entity";
+import { LinkListFollow } from "./link-list-follow.entity";
 
 @Entity({ name: 'link_lists' })
 export class LinkList {
+  @Exclude()
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ unique: true, readonly: true })
+  @Column({ unique: true }) //, readonly: true })
   extId: string;
 
   @ManyToOne(type => User, user => user.id)
@@ -32,6 +34,10 @@ export class LinkList {
 
   @Column( { nullable: true } )
   password: string;
+
+  //@Column({ type: "timestamp", nullable: true }) // @ToDo: Not supported by sqlite
+  @Column( { nullable: true } )
+  expires: number;
 
   @Column({ default: false })
   isPublic: boolean;
@@ -47,10 +53,6 @@ export class LinkList {
 
   @Column({ default: true })
   isActive: boolean;
-
-  //@Column({ type: "timestamp", nullable: true }) // @ToDo: Not supported by sqlite
-  @Column( { nullable: true } )
-  expires: number;
 
   //@Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" }) // @ToDo: Not supported by sqlite
   @Column({ readonly: true, default: () => "CURRENT_TIMESTAMP" })

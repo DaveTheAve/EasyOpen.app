@@ -1,11 +1,23 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseInterceptors,
+  ClassSerializerInterceptor
+} from '@nestjs/common';
 
 import { LinkListsService } from './link-lists.service';
-import { LinkList } from "./entities/link-list.entity";
 import { CreateLinkListDto } from './dto/create-link-list.dto';
 import { UpdateLinkListDto } from './dto/update-link-list.dto';
+import {ApiTags} from "@nestjs/swagger";
 
 @Controller('link-lists')
+@ApiTags('link-lists')
+@UseInterceptors(ClassSerializerInterceptor)
 export class LinkListsController {
   constructor(private readonly linkListsService: LinkListsService) {}
 
@@ -16,12 +28,6 @@ export class LinkListsController {
 
   @Get()
   findAll() {
-    let linkList: LinkList = new LinkList();
-    linkList.title = 'test';
-    linkList.description = 'test';
-
-    this.linkListsService.create(linkList);
-
     return this.linkListsService.findAll();
   }
 

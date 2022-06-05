@@ -19,7 +19,8 @@ export class LinkListsService {
   ) {}
 
   create(createLinkListDto: CreateLinkListDto) {
-    return this.linkListsRepository.save(createLinkListDto);
+    const newLinkList = this.linkListsRepository.create(createLinkListDto);
+    return this.linkListsRepository.save(newLinkList);
   }
 
   findAll() {
