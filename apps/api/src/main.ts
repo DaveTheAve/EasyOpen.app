@@ -35,7 +35,9 @@ function initSwagger(app) {
     .setVersion('-0.0.666-13alpha')
     .build();
 
-  const swaggerStyle = fs.readFileSync('../assets/swagger.css').toString();
+  const swaggerStyle = fs.readFileSync(
+    (process.env.NODE_ENV === 'production') ? './assets/swagger.css' : '../assets/swagger.css'
+  ).toString();
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('', app, document, {

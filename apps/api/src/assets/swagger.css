@@ -135,3 +135,7 @@ body, .swagger-ui .info .title, .swagger-ui .scheme-container, .swagger-ui selec
   -moz-appearance: none;
   appearance: none;
 }
+
+.swagger-ui .model-box-control:focus, .swagger-ui .models-control:focus, .swagger-ui .opblock-summary-control:focus {
+  outline: none;
+}
