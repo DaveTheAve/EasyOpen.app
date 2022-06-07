@@ -2,6 +2,7 @@
  * This is not a production server yet!
  * This is only a minimal backend to get started.
  */
+import * as fs from "fs";
 
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
@@ -19,24 +20,28 @@ async function bootstrap() {
   initSwagger(app);
 
   await app.listen(port);
-  Logger.log(
-    `\n*******************\n` +
-    `🚀 Application is running on: http://localhost:${port}/${globalPrefix}\n` +
-    `📖 OpenAPI Docs (Swagger): http://localhost:${port}` +
-    `\n*******************`
+  Logger.log(`Servers are now running:\n` +
+    `*******************\n` +
+    `🚀 EasyOpen.app API: http://localhost:${port}/${globalPrefix}\n` +
+    `📖 Swagger Docs: http://localhost:${port}\n` +
+    `*******************`
   );
 }
 
 function initSwagger(app) {
   const config = new DocumentBuilder()
-    .setBasePath('http://api.easy-open.com')
     .setTitle('EasyOpen.app API')
-    .setDescription('API Documentation for EasyOpen.app.')
-    .setVersion('-0.0.666alpha')
+    .setDescription('Early-Development API Documentation for EasyOpen.app.')
+    .setVersion('-0.0.666-13alpha')
     .build();
 
+  const swaggerStyle = fs.readFileSync('../assets/swagger.css').toString();
+
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('', app, document);
+  SwaggerModule.setup('', app, document, {
+    customSiteTitle: 'EasyOpen.app API',
+    customCss: swaggerStyle
+  });
 }
 
 bootstrap();
