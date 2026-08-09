@@ -1,104 +1,113 @@
-import {Component, TemplateRef} from '@angular/core';
-import { animate, state, style, transition, trigger } from "@angular/animations";
-import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
+import { Component, TemplateRef } from "@angular/core";
+import { animate, style, transition, trigger } from "@angular/animations";
+import { BsModalService, BsModalRef } from "ngx-bootstrap/modal";
 
-import { routerTransition } from './app-routing.animation';
+import { routerTransition } from "./app-routing.animation";
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
+  selector: "easy-open-root",
+  templateUrl: "./app.component.html",
+  styleUrls: ["./app.component.scss"],
   animations: [
-    trigger('openClose', [
-      transition('void => *', [
-        style({opacity: 0}),
-        animate(500, style({opacity: 1}))
+    trigger("openClose", [
+      transition("void => *", [
+        style({ opacity: 0 }),
+        animate(500, style({ opacity: 1 })),
       ]),
-      transition('* => void', [
-        animate(500, style({opacity: 0}))
-      ])
+      transition("* => void", [animate(500, style({ opacity: 0 }))]),
     ]),
-    routerTransition
+    routerTransition,
   ],
 })
 export class AppComponent {
   modalRef?: BsModalRef;
 
-  showGeneratedLinks:boolean = false;
-  ensureProtocolExists:boolean = true;
+  showGeneratedLinks = false;
+  ensureProtocolExists = true;
 
-  providedLinks:string = '';
-  linksToGenerate:string[] = [];
+  providedLinks = "";
+  linksToGenerate: string[] = [];
 
   constructor(private modalService: BsModalService) {}
 
-  generateLinks() {
+  generateLinks(): void {
     this.showGeneratedLinks = false;
 
-    if(this.providedLinks.length === 0) {
+    if (this.providedLinks.length === 0) {
       return;
     }
 
-    // Filter out empty lines and update textarea input
+    // Keep only absolute HTTP(S) URLs. A missing scheme is normalized to HTTPS
+    // when the corresponding UI switch is enabled.
     this.linksToGenerate = this.providedLinks
-      .split('\n')
-      .map(link => link.trim())
-      .filter(function(e){return e})
-      .map(link => {
-        if(this.ensureProtocolExists && !this.isValidURL(link)) {
-          return 'http://' + link;
-        }
+      .split(/\r?\n/)
+      .map((link) => link.trim())
+      .filter(Boolean)
+      .map((link) => this.normalizeLink(link))
+      .filter((link): link is string => link !== null);
+    this.providedLinks = this.linksToGenerate.join("\n");
 
-        return link;
-      })
-    ;
-    this.providedLinks = this.linksToGenerate.join('\n');
-
-    if(this.providedLinks.length === 0) {
+    if (this.providedLinks.length === 0) {
       return;
     }
 
     this.showGeneratedLinks = true;
 
-    this.scrollToId('generated-links-section');
+    this.scrollToId("generated-links-section");
   }
 
-  openLinksConfirmed() {
+  openLinksConfirmed(): void {
     if (this.modalRef) {
       this.modalRef.hide();
     }
 
-    for(let link of this.linksToGenerate) {
-      window.open(link, '_blank');
+    for (const link of this.linksToGenerate) {
+      const openedWindow = window.open(link, "_blank", "noopener,noreferrer");
+
+      if (openedWindow) {
+        openedWindow.opener = null;
+      }
     }
   }
 
-  openLinks(template: TemplateRef<any>) {
-    if(this.linksToGenerate.length > 5) {
-      this.modalRef = this.modalService.show(template, { class: 'modal-sm' });
+  openLinks(template: TemplateRef<unknown>): void {
+    if (this.linksToGenerate.length > 5) {
+      this.modalRef = this.modalService.show(template, { class: "modal-sm" });
       return;
     }
-    return this.openLinksConfirmed()
+    this.openLinksConfirmed();
   }
 
-  scrollToId(id: string) {
-    if(!this.showGeneratedLinks) {
-      id = 'app'; // Scroll to top if no links are generated
+  scrollToId(id: string): void {
+    if (!this.showGeneratedLinks) {
+      id = "app"; // Scroll to top if no links are generated
       // return;
     }
 
     const element = document.getElementById(id);
 
-    if(element) {
+    if (element) {
       setTimeout(() => {
-        element.scrollIntoView({block: "start", behavior: "smooth"});
+        element.scrollIntoView({ block: "start", behavior: "smooth" });
       }, 100);
     }
   }
 
-  isValidURL(str: string) {
-    let a = document.createElement('a');
-    a.href = str;
-    return (a.host && a.host != window.location.host);
+  private normalizeLink(link: string): string | null {
+    const hasProtocol = /^[a-z][a-z\d+.-]*:/i.test(link);
+    const looksLikeHostAndPort = /^[^/:\s]+:\d+(?:\/|$)/.test(link);
+    const candidate =
+      this.ensureProtocolExists && (!hasProtocol || looksLikeHostAndPort)
+        ? `https://${link.replace(/^\/\//, "")}`
+        : link;
+
+    try {
+      const url = new URL(candidate);
+      return url.protocol === "http:" || url.protocol === "https:"
+        ? url.toString()
+        : null;
+    } catch {
+      return null;
+    }
   }
 }

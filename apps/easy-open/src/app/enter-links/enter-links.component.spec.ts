@@ -1,8 +1,8 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { EnterLinksComponent } from './enter-links.component';
+import { EnterLinksComponent } from "./enter-links.component";
 
-describe('EnterLinksComponent', () => {
+describe("EnterLinksComponent", () => {
   let component: EnterLinksComponent;
   let fixture: ComponentFixture<EnterLinksComponent>;
 
@@ -18,7 +18,7 @@ describe('EnterLinksComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

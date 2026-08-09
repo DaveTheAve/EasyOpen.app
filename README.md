@@ -1,105 +1,76 @@
+# EasyOpen.app
 
+> Paste a heap of URLs. Receive a tasteful, browser-only launchpad. Open tabs responsibly-ish.
 
-# EasyOpen
+EasyOpen.app is a tiny Angular utility for turning newline-separated URLs into a cleaned-up list of links you can open in bulk. It does the work in your browser: no account, no server-side link collection, no mysterious dashboard that emails you at 3 a.m. asking why you have 847 tabs open.
 
-This project was generated using [Nx](https://nx.dev).
+## What it does
 
-<p style="text-align: center;"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="450"></p>
+- Accepts one URL per line.
+- Adds `https://` to scheme-less links when **Ensure protocol exists** is on.
+- Keeps only absolute `http` and `https` URLs; malformed or unsupported schemes are ignored.
+- Lets you preview the resulting links before opening them.
+- Asks for confirmation before opening more than five tabs, because restraint is a feature.
+- Opens links with `noopener,noreferrer` protections so a newly opened page cannot control the EasyOpen tab.
 
-🔎 **Smart, Fast and Extensible Build System**
+## Privacy, in human words
 
-## Quick Start & Documentation
+Your pasted links stay in the browser. The frontend does not send them to an application API.
 
-[Nx Documentation](https://nx.dev/angular)
+When the app is hosted at `easyopen.app`, Google Analytics is enabled to measure site traffic. The tracker is not initialized on other hosts, including local development. The display font is also loaded from Google Fonts; neither service receives the links you paste into the tool.
 
-[10-minute video showing all Nx features](https://nx.dev/getting-started/intro)
+Opening a link naturally sends your browser to that destination. EasyOpen cannot make `https://definitely-not-a-cryptid.example` less suspicious; it can only avoid helping it commandeer the tab that opened it.
 
-[Interactive Tutorial](https://nx.dev/tutorial/01-create-application)
+## Quick start
 
-## Adding capabilities to your workspace
+This project is an Nx 13 workspace maintained with Node.js 20.
 
-Nx supports many plugins which add capabilities for developing different types of applications and different tools.
+```bash
+nvm use
+npm install
+npm start
+```
 
-These capabilities include generating applications, libraries, etc as well as the devtools to test, and build projects as well.
+Then visit the local URL printed by Nx (normally `http://localhost:4200`).
 
-Below are our core plugins:
+If you do not use `nvm`, install Node.js 20 and npm 10 or 11 before installing dependencies. The repository includes `.nvmrc`, an `engines` declaration, and a committed npm lockfile to keep the vintage tooling from wandering off and joining a jazz band.
 
-- [Angular](https://angular.io)
-  - `ng add @nrwl/angular`
-- [React](https://reactjs.org)
-  - `ng add @nrwl/react`
-- Web (no framework frontends)
-  - `ng add @nrwl/web`
-- [Nest](https://nestjs.com)
-  - `ng add @nrwl/nest`
-- [Express](https://expressjs.com)
-  - `ng add @nrwl/express`
-- [Node](https://nodejs.org)
-  - `ng add @nrwl/node`
+## Useful commands
 
-There are also many [community plugins](https://nx.dev/community) you could add.
+```bash
+npm start             # run the browser app
+npm run build         # production frontend build
+npm test              # frontend unit tests
+npm run lint          # frontend linting
+npm run format:check  # verify formatting
+```
 
-## Generate an application
+## Project map
 
-Run `ng g @nrwl/angular:app my-app` to generate an application.
+```text
+apps/
+  easy-open/          browser-only URL normalizer and bulk opener
+  api/                legacy NestJS/TypeORM prototype; not used by the frontend
+libs/
+  api-interfaces/     early shared-interface scaffolding
+```
 
-> You can use any of the plugins above to generate applications as well.
+## A note about `apps/api`
 
-When using Nx, you can create multiple applications and libraries in the same workspace.
+The API directory is an unfinished historical prototype, not a production service and not part of the default EasyOpen workflow. It has no supported npm scripts, no authentication or migration strategy, and must **not** be deployed with real user data. The useful, supported thing in this repository is the browser-only `easy-open` application.
 
-## Generate a library
+Keeping the prototype visible is deliberate: old experiments deserve daylight, labels, and a stern little sign that says “do not feed after midnight.”
 
-Run `ng g @nrwl/angular:lib my-lib` to generate a library.
+## Contributing
 
-> You can also use any of the plugins above to generate libraries as well.
+Issues and pull requests are welcome. Please keep changes focused, preserve the browser-only privacy model, add or update tests for behavior changes, and run the relevant commands above before opening a PR.
 
-Libraries are shareable across libraries and applications. They can be imported from `@easy-open/mylib`.
+For security-sensitive reports, please do not post exploit details in a public issue. Use GitHub's private vulnerability-reporting feature when it is enabled for the repository.
 
-## Development server
+## Credits
 
-Run `ng serve my-app` for a dev server. Navigate to http://localhost:4200/. The app will automatically reload if you change any of the source files.
+Created by David Matteo. Original idea by Carl V. Rossi.
 
-## Code scaffolding
+## License
 
-Run `ng g component my-component --project=my-app` to generate a new component.
-
-## Build
-
-Run `ng build my-app` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
-
-## Running unit tests
-
-Run `ng test my-app` to execute the unit tests via [Jest](https://jestjs.io).
-
-Run `nx affected:test` to execute the unit tests affected by a change.
-
-## Running end-to-end tests
-
-Run `ng e2e my-app` to execute the end-to-end tests via [Cypress](https://www.cypress.io).
-
-Run `nx affected:e2e` to execute the end-to-end tests affected by a change.
-
-## Understand your workspace
-
-Run `nx graph` to see a diagram of the dependencies of your projects.
-
-## Further help
-
-Visit the [Nx Documentation](https://nx.dev/angular) to learn more.
-
-
-
-
-
-
-## ☁ Nx Cloud
-
-### Distributed Computation Caching & Distributed Task Execution
-
-<p style="text-align: center;"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-cloud-card.png"></p>
-
-Nx Cloud pairs with Nx in order to enable you to build and test code more rapidly, by up to 10 times. Even teams that are new to Nx can connect to Nx Cloud and start saving time instantly.
-
-Teams using Nx gain the advantage of building full-stack applications with their preferred framework alongside Nx’s advanced code generation and project dependency graph, plus a unified experience for both frontend and backend developers.
-
-Visit [Nx Cloud](https://nx.app/) to learn more.
+[MIT](LICENSE) © 2026 David Matteo.

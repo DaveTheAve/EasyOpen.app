@@ -12,14 +12,14 @@ body {
   background-color: #23d5ab;
 }
 .bg-gradient-animated {
-  text-shadow: 0 .05rem .1rem rgba(0, 0, 0, .5);
+  text-shadow: 0 0.05rem 0.1rem rgba(0, 0, 0, 0.5);
   background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
   background-size: 400% 400%;
   animation: bg-gradient-animated 15s ease infinite;
   color: #fff;
 }
 .bg-gradient-animated-alt {
-  background: linear-gradient(-45deg, #0D6EFD, #FD0DE6, #FD9C0D, #0DFD24);
+  background: linear-gradient(-45deg, #0d6efd, #fd0de6, #fd9c0d, #0dfd24);
   background-size: 400% 400%;
   animation: bg-gradient-animated 15s ease infinite;
 }
@@ -36,12 +36,26 @@ body {
   }
 }
 
-.popover {background-color: $secondary;}
-.popover-header {background-color: $primary; white-space: nowrap; text-align: center;}
-.popover-content {background-color: $secondary;color: #FFF;}
-.popover.bottom .arrow::after {border-bottom-color: $primary; }
-.popover.top .arrow::after { border-top-color: $secondary; }
-.bs-popover-bottom .popover-header::before, .bs-popover-auto[data-popper-placement^=bottom] .popover-header::before {
+.popover {
+  background-color: $secondary;
+}
+.popover-header {
+  background-color: $primary;
+  white-space: nowrap;
+  text-align: center;
+}
+.popover-content {
+  background-color: $secondary;
+  color: #fff;
+}
+.popover.bottom .arrow::after {
+  border-bottom-color: $primary;
+}
+.popover.top .arrow::after {
+  border-top-color: $secondary;
+}
+.bs-popover-bottom .popover-header::before,
+.bs-popover-auto[data-popper-placement^="bottom"] .popover-header::before {
   border-bottom: 1px solid $primary;
 }
 

@@ -1,54 +1,111 @@
 <main role="main" class="container-fluid">
   <div class="vignette"></div>
   <div class="col-xxl-8 offset-xxl-2 p-3 text-center">
-    <app-header></app-header>
+    <easy-open-header></easy-open-header>
 
     <div class="pt-5 mt-xl-5">
       <h1>Convert text to links</h1>
       <p class="lead">
-        <span class="text-decoration-underline fst-italic">All</span> work is completed locally in your browser. <br class="d-none d-md-block d-lg-none">
-        <span class="text-decoration-underline fst-italic">None</span> of your links will be transmitted to any servers.
+        <span class="text-decoration-underline fst-italic">All</span> work is
+        completed locally in your browser.
+        <br class="d-none d-md-block d-lg-none" />
+        <span class="text-decoration-underline fst-italic">None</span> of your
+        links will be transmitted to any servers.
       </p>
 
       <div class="text-start pt-5 mb-5" id="enter-urls-section">
-        <h3 class="form-label float-sm-start text-center text-sm-left">Enter URLs:</h3>
-        <div class="form-check form-switch float-sm-end mt-0 mt-sm-3 opacity-50 opacity-hover-100">
-          <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" [(ngModel)]="ensureProtocolExists">
-          <label class="form-check-label" for="flexSwitchCheckChecked">Ensure protocol exists</label>
+        <h3 class="form-label float-sm-start text-center text-sm-left">
+          Enter URLs:
+        </h3>
+        <div
+          class="form-check form-switch float-sm-end mt-0 mt-sm-3 opacity-50 opacity-hover-100"
+        >
+          <input
+            class="form-check-input"
+            type="checkbox"
+            id="flexSwitchCheckChecked"
+            [(ngModel)]="ensureProtocolExists"
+          />
+          <label class="form-check-label" for="flexSwitchCheckChecked"
+            >Ensure protocol exists</label
+          >
         </div>
-        <textarea class="form-control" id="link-container" [(ngModel)]="providedLinks"></textarea>
+        <textarea
+          class="form-control"
+          id="link-container"
+          [(ngModel)]="providedLinks"
+        ></textarea>
 
         <div class="btn-group w-100 pt-1">
-          <button class="btn btn-lg btn-primary opacity-50 opacity-hover-100" id="submit-links" (click)="generateLinks();">Generate Links</button>
+          <button
+            class="btn btn-lg btn-primary opacity-50 opacity-hover-100"
+            id="submit-links"
+            (click)="generateLinks()"
+          >
+            Generate Links
+          </button>
         </div>
       </div>
 
-      <div class="text-start" id="generated-links-section" *ngIf="showGeneratedLinks" @openClose (@openClose.start)="scrollToId('generated-links-section')">
+      <div
+        class="text-start"
+        id="generated-links-section"
+        *ngIf="showGeneratedLinks"
+        @openClose
+        (@openClose.start)="scrollToId('generated-links-section')"
+      >
         <div>
-          <h3 class="form-label float-sm-start text-center text-sm-left">Generated Links:</h3>
+          <h3 class="form-label float-sm-start text-center text-sm-left">
+            Generated Links:
+          </h3>
 
-          <div class="float-end mt-3 opacity-50 opacity-hover-100 visually-hidden">
-            <input type="number" size="2" min="0" maxlength="2" class="input-xs" style="width: 50px;" value="0">s opening delay
+          <div
+            class="float-end mt-3 opacity-50 opacity-hover-100 visually-hidden"
+          >
+            <input
+              type="number"
+              size="2"
+              min="0"
+              maxlength="2"
+              class="input-xs"
+              style="width: 50px"
+              value="0"
+            />s opening delay
           </div>
         </div>
 
         <div class="clearfix"></div>
 
         <ol class="list-group list-group-numbered">
-            <li class="list-group-item list-group-item-action list-group-item-dark" *ngFor="let link of linksToGenerate">
-              <a class="stretched-link" target="_blank" href="{{ link }}">{{ link }}</a>
-            </li>
+          <li
+            class="list-group-item list-group-item-action list-group-item-dark"
+            *ngFor="let link of linksToGenerate"
+          >
+            <a
+              class="stretched-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              [href]="link"
+              >{{ link }}</a
+            >
+          </li>
         </ol>
 
         <div class="w-50 mx-auto pt-1">
           <div class="btn-group w-100">
-            <button class="btn btn-lg btn-secondary opacity-50 opacity-hover-100" id="open-all-links" (click)="openLinks(template)">Open All Links</button>
+            <button
+              class="btn btn-lg btn-secondary opacity-50 opacity-hover-100"
+              id="open-all-links"
+              (click)="openLinks(template)"
+            >
+              Open All Links
+            </button>
           </div>
         </div>
       </div>
     </div>
 
-    <app-footer></app-footer>
+    <easy-open-footer></easy-open-footer>
   </div>
 </main>
 
@@ -57,11 +114,27 @@
     <div class="modal-dialog">
       <div class="modal-content border-0 bg-gradient-animated">
         <div class="modal-body">
-          <p>You are about to open up <strong class="fs-4">{{ linksToGenerate.length }}</strong> tabs. Are you sure you wish to continue?</p>
+          <p>
+            You are about to open up
+            <strong class="fs-4">{{ linksToGenerate.length }}</strong> tabs. Are
+            you sure you wish to continue?
+          </p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-primary opacity-50 opacity-hover-100" (click)="openLinksConfirmed()">Continue</button>
-          <button type="button" class="btn btn-secondary opacity-50 opacity-hover-100" (click)="modalRef?.hide()">Cancel</button>
+          <button
+            type="button"
+            class="btn btn-primary opacity-50 opacity-hover-100"
+            (click)="openLinksConfirmed()"
+          >
+            Continue
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary opacity-50 opacity-hover-100"
+            (click)="modalRef?.hide()"
+          >
+            Cancel
+          </button>
         </div>
       </div>
     </div>

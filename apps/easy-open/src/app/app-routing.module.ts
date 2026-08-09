@@ -1,18 +1,16 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { EnterLinksComponent } from './enter-links/enter-links.component';
+import { NgModule } from "@angular/core";
+import { RouterModule, Routes } from "@angular/router";
+import { EnterLinksComponent } from "./enter-links/enter-links.component";
 
-const routes: Routes = [
-  { path: '', component: EnterLinksComponent }
-];
+const routes: Routes = [{ path: "", component: EnterLinksComponent }];
 
 @NgModule({
   imports: [
     RouterModule.forRoot(routes, {
-      onSameUrlNavigation: 'reload',
-      scrollPositionRestoration: 'enabled'
-    })
+      onSameUrlNavigation: "reload",
+      scrollPositionRestoration: "enabled",
+    }),
   ],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

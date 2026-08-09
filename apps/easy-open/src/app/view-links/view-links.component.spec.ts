@@ -1,8 +1,8 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ViewLinksComponent } from './view-links.component';
+import { ViewLinksComponent } from "./view-links.component";
 
-describe('ViewLinksComponent', () => {
+describe("ViewLinksComponent", () => {
   let component: ViewLinksComponent;
   let fixture: ComponentFixture<ViewLinksComponent>;
 
@@ -18,7 +18,7 @@ describe('ViewLinksComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

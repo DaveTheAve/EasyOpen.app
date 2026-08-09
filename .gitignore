@@ -7,7 +7,14 @@
 
 # dependencies
 node_modules
-package-lock.json
+
+# local configuration and data
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
 
 # IDEs and editors
 /.idea
